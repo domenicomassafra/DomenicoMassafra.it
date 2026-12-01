@@ -13,6 +13,8 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 INSTAGRAM_PROFILE = "https://www.instagram.com/domenico.massafraa/"
+UMAMI_SCRIPT = "https://analytics.domenicomassafra.it/script.js"
+UMAMI_WEBSITE_ID = "c7ea271d-720e-435f-8a4d-bee6981f20a2"
 PROMISE = "Faccio lavorare gli agenti AI su problemi veri."
 LEDE = "Ti mostro cosa funziona, anche se non programmi."
 PAYOFF = "Non devi saper programmare. Devi capirne abbastanza."
@@ -217,7 +219,10 @@ class PagesArtifactTest(unittest.TestCase):
 
     def test_public_homepage_keeps_owner_copy_brand_and_real_portrait(self):
         text = self.page.text()
-        for phrase in ("Domenico Massafra", PROMISE, LEDE, PAYOFF, "se disponibile"):
+        for phrase in (
+            "Domenico Massafra", PROMISE, LEDE, PAYOFF, "se disponibile",
+            "Il sito registra visite con Umami", "rispetta Do Not Track",
+        ):
             with self.subTest(phrase=phrase):
                 self.assertIn(phrase, text)
 
@@ -271,14 +276,25 @@ class PagesArtifactTest(unittest.TestCase):
         self.assertEqual(len(scripts), 1)
         self.assertIn("defer", scripts[0].attrs)
 
-    def test_page_makes_no_remote_font_or_third_party_request(self):
+    def test_page_uses_only_the_self_hosted_umami_script_remotely(self):
         for source in (self.html, self.css):
             self.assertNotIn("fonts.googleapis", source)
             self.assertNotIn("fonts.gstatic", source)
             self.assertNotRegex(source, r"url\(\s*[\"']?https?:")
-        for element in self.page.find_all():
-            with self.subTest(tag=element.tag, src=element.attrs.get("src")):
-                self.assertNotRegex(element.attrs.get("src") or "", r"^(https?:)?//")
+
+        remote_sources = [
+            (element.tag, element.attrs.get("src"))
+            for element in self.page.find_all()
+            if re.match(r"^(https?:)?//", element.attrs.get("src") or "")
+        ]
+        self.assertEqual(remote_sources, [("script", UMAMI_SCRIPT)])
+        analytics = [s for s in self.page.find_all("script") if s.attrs.get("src") == UMAMI_SCRIPT]
+        self.assertEqual(len(analytics), 1)
+        self.assertIn("defer", analytics[0].attrs)
+        self.assertEqual(analytics[0].attrs.get("data-website-id"), UMAMI_WEBSITE_ID)
+        self.assertEqual(analytics[0].attrs.get("data-domains"), "domenicomassafra.it")
+        self.assertEqual(analytics[0].attrs.get("data-do-not-track"), "true")
+
         for link in self.page.find_all("link"):
             if link.attrs.get("rel") != "canonical":
                 self.assertNotRegex(link.attrs.get("href", ""), r"^(https?:)?//")

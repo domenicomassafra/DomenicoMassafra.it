@@ -67,6 +67,10 @@ Font serviti dal sito, licenza SIL OFL in `site/fonts/OFL.txt`; nessuna richiest
 - **Il «+»** apre un menu nativo (`popover`) con tre tracce di messaggio; scelta una, il campo si riempie con il primo «…» già selezionato, pronto da sostituire.
 - **Barra delle chat**: sul telefono si apre con il menu e si chiude con il velo o Esc. La casella «Cerca» filtra le voci; ⌘K (Ctrl+K) la apre e ci mette il cursore; Invio apre la prima voce rimasta.
 
+## Statistiche
+
+Il sito invia le visite a Umami, ospitato sul MiniPC e raggiunto da `analytics.domenicomassafra.it`. Il tracker è limitato a `domenicomassafra.it`, non usa cookie e rispetta Do Not Track. L'ID del sito è pubblico nel markup; la chiave API resta sul server.
+
 ## Movimento e movimento ridotto
 
 Domanda che compare con un piccolo rimbalzo, blocchi che entrano dal basso sfocati, pallino rosso che pulsa mentre l'agente «lavora», piccoli spostamenti al passaggio su pulsanti e schede. Con `prefers-reduced-motion: reduce` le risposte sono subito complete e animazioni e transizioni sono spente.
@@ -77,7 +81,7 @@ L'`<html>` nel sorgente non ha classi: è lo script in `<head>` ad aggiungere `a
 
 ## Cosa garantiscono i test
 
-`tests/test_pages_artifact.py` e `tests/test_app_script.py` (lo script e lo smistamento dei messaggi), eseguiti dalla CI prima del deploy: file pubblicati esatti (con `app.js`, senza `board.js`); un solo `h1`; dieci conversazioni complete, con `id` unici, gruppi, frasi di ricerca, verdetti validi e domande suggerite che portano a conversazioni esistenti; `contatto` con il passaggio a Instagram; promessa, frase di sostegno, payoff, ritratto con il suo testo alternativo, link a Strumentini, DichiarazioniPubbliche e GitHub, «se disponibile»; nessuna email, form o link diretto ai messaggi di Instagram; pagina leggibile senza script; script senza rete, archiviazione, cookie, `eval` o `innerHTML`, con `node --check`; dove c'è Node, frasi vere di visitatori («quanto costa?», «chi sei», «privacy dei clienti», …) passate alla logica vera di `app.js` arrivano alla conversazione giusta; nessun font o file remoto, ogni file locale e ogni icona esistono; token uguali al canone; contrasti WCAG AA; rotte HTTP, `board.js` e file privati non pubblicati.
+`tests/test_pages_artifact.py` e `tests/test_app_script.py` (lo script e lo smistamento dei messaggi), eseguiti dalla CI prima del deploy: file pubblicati esatti (con `app.js`, senza `board.js`); un solo `h1`; dieci conversazioni complete, con `id` unici, gruppi, frasi di ricerca, verdetti validi e domande suggerite che portano a conversazioni esistenti; `contatto` con il passaggio a Instagram; promessa, frase di sostegno, payoff, ritratto con il suo testo alternativo, link a Strumentini, DichiarazioniPubbliche e GitHub, «se disponibile»; nessuna email, form o link diretto ai messaggi di Instagram; pagina leggibile senza script; script locale senza rete, archiviazione, cookie, `eval` o `innerHTML`, con `node --check`; dove c'è Node, frasi vere di visitatori («quanto costa?», «chi sei», «privacy dei clienti», …) passate alla logica vera di `app.js` arrivano alla conversazione giusta; nessun font remoto, un solo script remoto (Umami self-hosted, limitato al dominio e con Do Not Track), ogni file locale e ogni icona esistono; token uguali al canone; contrasti WCAG AA; rotte HTTP, `board.js` e file privati non pubblicati.
 
 ## Limiti noti
 
