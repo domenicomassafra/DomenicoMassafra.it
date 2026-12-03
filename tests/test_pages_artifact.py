@@ -45,6 +45,8 @@ PUBLIC_FILES = {
     "fonts/OFL.txt",
     "robots.txt",
     "sitemap.xml",
+    "privacy/index.html",
+    "terms/index.html",
 }
 
 
