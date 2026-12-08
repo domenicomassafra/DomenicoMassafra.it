@@ -409,9 +409,17 @@ class PagesArtifactTest(unittest.TestCase):
                 self.assertIn("https://domenicomassafra.it/dstack-drive/privacy/", sitemap)
                 with urlopen(base + "/dstack-drive/privacy/") as response:
                     privacy = response.read().decode("utf-8")
-                self.assertIn("fornitore del modello", privacy)
+                self.assertIn("nome di ciascun destinatario", privacy)
                 self.assertIn("modelli generalizzati", privacy)
                 self.assertIn("Google API Services User Data Policy", privacy)
+                self.assertIn("Google Workspace User Data and Developer Policy", privacy)
+                self.assertIn("conferma esplicita", privacy)
+                self.assertIn("localmente sul computer", privacy)
+                self.assertIn("gateway o proxy", privacy)
+                self.assertIn("file di configurazione rclone cifrato", privacy)
+                self.assertIn("Non vengono creati indici, database o copie permanenti", privacy)
+                self.assertIn("HTTPS", privacy)
+                self.assertIn("SSH/SCP", privacy)
                 for path in ("/board.js", "/README.md", "/docs/domain-cutover.md", "/scripts/domain-status.sh"):
                     with self.subTest(path=path), self.assertRaises(HTTPError) as error:
                         urlopen(base + path)
