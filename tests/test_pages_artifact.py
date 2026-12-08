@@ -403,6 +403,15 @@ class PagesArtifactTest(unittest.TestCase):
                     with self.subTest(path=path), urlopen(base + path) as response:
                         self.assertEqual(response.status, 200)
                         self.assertTrue(response.read())
+                with urlopen(base + "/sitemap.xml") as response:
+                    sitemap = response.read().decode("utf-8")
+                self.assertIn("https://domenicomassafra.it/dstack-drive/", sitemap)
+                self.assertIn("https://domenicomassafra.it/dstack-drive/privacy/", sitemap)
+                with urlopen(base + "/dstack-drive/privacy/") as response:
+                    privacy = response.read().decode("utf-8")
+                self.assertIn("fornitore del modello", privacy)
+                self.assertIn("modelli generalizzati", privacy)
+                self.assertIn("Google API Services User Data Policy", privacy)
                 for path in ("/board.js", "/README.md", "/docs/domain-cutover.md", "/scripts/domain-status.sh"):
                     with self.subTest(path=path), self.assertRaises(HTTPError) as error:
                         urlopen(base + path)
