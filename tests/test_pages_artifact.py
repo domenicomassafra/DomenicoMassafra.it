@@ -420,6 +420,9 @@ class PagesArtifactTest(unittest.TestCase):
                 self.assertIn("Non vengono creati indici, database o copie permanenti", privacy)
                 self.assertIn("HTTPS", privacy)
                 self.assertIn("SSH/SCP", privacy)
+                self.assertIn("non un limite tecnico dello scope o del token", privacy)
+                self.assertIn("allowlist dei provider cloud è attualmente vuota", privacy)
+                self.assertIn("retention sconosciuta o indefinita comporta il blocco", privacy)
                 for path in ("/board.js", "/README.md", "/docs/domain-cutover.md", "/scripts/domain-status.sh"):
                     with self.subTest(path=path), self.assertRaises(HTTPError) as error:
                         urlopen(base + path)
