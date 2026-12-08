@@ -47,6 +47,8 @@ PUBLIC_FILES = {
     "sitemap.xml",
     "privacy/index.html",
     "terms/index.html",
+    "dstack-drive/index.html",
+    "dstack-drive/privacy/index.html",
 }
 
 
@@ -395,6 +397,8 @@ class PagesArtifactTest(unittest.TestCase):
                     "/fonts/jetbrains-mono.woff2",
                     "/robots.txt",
                     "/sitemap.xml",
+                    "/dstack-drive/",
+                    "/dstack-drive/privacy/",
                 ):
                     with self.subTest(path=path), urlopen(base + path) as response:
                         self.assertEqual(response.status, 200)
