@@ -423,6 +423,9 @@ class PagesArtifactTest(unittest.TestCase):
                 self.assertIn("non un limite tecnico dello scope o del token", privacy)
                 self.assertIn("allowlist dei provider cloud è attualmente vuota", privacy)
                 self.assertIn("retention sconosciuta o indefinita comporta il blocco", privacy)
+                self.assertIn("La creazione di link pubblici è bloccata", privacy)
+                self.assertNotIn("100 anni", privacy)
+                self.assertIn("nuova autorizzazione con PKCE", privacy)
                 for path in ("/board.js", "/README.md", "/docs/domain-cutover.md", "/scripts/domain-status.sh"):
                     with self.subTest(path=path), self.assertRaises(HTTPError) as error:
                         urlopen(base + path)
