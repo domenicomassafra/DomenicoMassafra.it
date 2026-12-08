@@ -47,6 +47,8 @@ PUBLIC_FILES = {
     "sitemap.xml",
     "privacy/index.html",
     "terms/index.html",
+    "dstack-drive/index.html",
+    "dstack-drive/privacy/index.html",
 }
 
 
@@ -395,10 +397,21 @@ class PagesArtifactTest(unittest.TestCase):
                     "/fonts/jetbrains-mono.woff2",
                     "/robots.txt",
                     "/sitemap.xml",
+                    "/dstack-drive/",
+                    "/dstack-drive/privacy/",
                 ):
                     with self.subTest(path=path), urlopen(base + path) as response:
                         self.assertEqual(response.status, 200)
                         self.assertTrue(response.read())
+                with urlopen(base + "/sitemap.xml") as response:
+                    sitemap = response.read().decode("utf-8")
+                self.assertIn("https://domenicomassafra.it/dstack-drive/", sitemap)
+                self.assertIn("https://domenicomassafra.it/dstack-drive/privacy/", sitemap)
+                with urlopen(base + "/dstack-drive/privacy/") as response:
+                    privacy = response.read().decode("utf-8")
+                self.assertIn("fornitore del modello", privacy)
+                self.assertIn("modelli generalizzati", privacy)
+                self.assertIn("Google API Services User Data Policy", privacy)
                 for path in ("/board.js", "/README.md", "/docs/domain-cutover.md", "/scripts/domain-status.sh"):
                     with self.subTest(path=path), self.assertRaises(HTTPError) as error:
                         urlopen(base + path)
