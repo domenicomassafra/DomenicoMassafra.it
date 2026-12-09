@@ -59,6 +59,38 @@ PUBLIC_FILES = {
     "hark-icons/signor-psicologo.png",
     "hark-icons/signor-rivendita.png",
     "hark-icons/signor-studio.png",
+    "hark-icons/app-aiconic-agency.png",
+    "hark-icons/app-dichiarazioni-pubbliche.png",
+    "hark-icons/app-domenico-massafra.png",
+    "hark-icons/app-plancia.png",
+    "hark-icons/app-strumentini.png",
+    "hark-icons/capo-avatar.png",
+    "hark-icons/signor-coding-avatar.png",
+    "hark-icons/signor-dipendente-avatar.png",
+    "hark-icons/signor-divulgazione-avatar.png",
+    "hark-icons/signor-fitness-avatar.png",
+    "hark-icons/signor-marketing-avatar.png",
+    "hark-icons/signor-media-avatar.png",
+    "hark-icons/signor-psicologo-avatar.png",
+    "hark-icons/signor-rivendita-avatar.png",
+    "hark-icons/signor-studio-avatar.png",
+}
+HARK_ICON_DIMENSIONS = {
+    "hark-icons/app-aiconic-agency.png": (512, 512),
+    "hark-icons/app-dichiarazioni-pubbliche.png": (512, 512),
+    "hark-icons/app-domenico-massafra.png": (512, 512),
+    "hark-icons/app-plancia.png": (512, 512),
+    "hark-icons/app-strumentini.png": (512, 512),
+    "hark-icons/capo-avatar.png": (320, 320),
+    "hark-icons/signor-coding-avatar.png": (320, 320),
+    "hark-icons/signor-dipendente-avatar.png": (320, 320),
+    "hark-icons/signor-divulgazione-avatar.png": (320, 320),
+    "hark-icons/signor-fitness-avatar.png": (320, 320),
+    "hark-icons/signor-marketing-avatar.png": (320, 320),
+    "hark-icons/signor-media-avatar.png": (320, 320),
+    "hark-icons/signor-psicologo-avatar.png": (320, 320),
+    "hark-icons/signor-rivendita-avatar.png": (320, 320),
+    "hark-icons/signor-studio-avatar.png": (320, 320),
 }
 
 
@@ -184,6 +216,17 @@ class PagesArtifactTest(unittest.TestCase):
             {p.relative_to(self.site).as_posix() for p in self.site.rglob("*") if p.is_file()},
             PUBLIC_FILES,
         )
+
+    def test_hark_icons_are_square_pngs_at_the_expected_sizes(self):
+        for relative, expected in HARK_ICON_DIMENSIONS.items():
+            with self.subTest(icon=relative):
+                header = (self.site / relative).read_bytes()[:24]
+                self.assertEqual(header[:8], b"\x89PNG\r\n\x1a\n")
+                dimensions = (
+                    int.from_bytes(header[16:20], "big"),
+                    int.from_bytes(header[20:24], "big"),
+                )
+                self.assertEqual(dimensions, expected)
 
     def test_every_conversation_is_complete_and_its_links_lead_somewhere(self):
         self.assertEqual(len(self.page.find_all("h1")), 1)
