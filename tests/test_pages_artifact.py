@@ -49,6 +49,16 @@ PUBLIC_FILES = {
     "terms/index.html",
     "dstack-drive/index.html",
     "dstack-drive/privacy/index.html",
+    "hark-icons/capo.png",
+    "hark-icons/signor-coding.png",
+    "hark-icons/signor-dipendente.png",
+    "hark-icons/signor-divulgazione.png",
+    "hark-icons/signor-fitness.png",
+    "hark-icons/signor-marketing.png",
+    "hark-icons/signor-media.png",
+    "hark-icons/signor-psicologo.png",
+    "hark-icons/signor-rivendita.png",
+    "hark-icons/signor-studio.png",
 }
 
 
