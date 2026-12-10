@@ -6,7 +6,7 @@ import shutil
 import subprocess
 import unittest
 
-from test_pages_artifact import artifact_directory, parse
+from pages_support import artifact_directory, parse
 
 
 class AppScriptTest(unittest.TestCase):
