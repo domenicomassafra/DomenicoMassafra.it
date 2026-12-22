@@ -14,40 +14,29 @@ from pages_support import (
     artifact_directory,
     contrast_ratio,
     parse,
-    relative_luminance,
     root_tokens,
 )
 
-INSTAGRAM_PROFILE = "https://www.instagram.com/domenico.massafraa/"
+INSTAGRAM_PROFILE = "https://www.instagram.com/domenicomassafra.ai/"
 UMAMI_SCRIPT = "https://analytics.domenicomassafra.it/script.js"
 UMAMI_WEBSITE_ID = "c7ea271d-720e-435f-8a4d-bee6981f20a2"
-PROMISE = "Faccio lavorare gli agenti AI su problemi veri."
-LEDE = "Ti mostro cosa funziona, anche se non programmi."
-PAYOFF = "Non devi saper programmare. Devi capirne abbastanza."
-PORTRAIT_ALT = "Ritratto pubblicato sul profilo Instagram di Domenico Massafra"
-BADGES = {"Sì", "Dipende", "No"}
-# Owner brand canon (BRAND.md). Any other value is off-palette.
-CANON_TOKENS = {
-    "--carbon": "#0b0b0d",
-    "--paper": "#f5f0e8",
-    "--signal": "#d63f28",
-    "--signal-bright": "#ff5a3c",
-    "--ash": "#9a948b",
-    "--graphite": "#66615b",
-}
+INSTAGRAM_MESSAGE = "https://ig.me/m/domenicomassafra.ai"
+PROMISE = "Ti racconto l'AI a modo mio e la provo davanti a te."
+# Owner brand canon (04-areas/divulgazione/brand/design.md). Any other value is off-palette.
+CANON_TOKENS = {"--rosso": "#e4002b", "--nero": "#0c0a0b", "--bianco": "#ffffff"}
 PUBLIC_FILES = {
     ".nojekyll",
     "index.html",
     "styles.css",
-    "app.js",
-    "icons.svg",
-    "ritratto-instagram.jpg",
-    "strumentini-mark.svg",
-    "dichiarazioni-mark.svg",
+    "img/apertura.jpg",
+    "img/barba.jpg",
+    "img/disperato.jpg",
+    "img/reel-ai-ai-ai.jpg",
+    "img/reel-chi-sono.jpg",
+    "img/reel-snake.jpg",
     "favicon.svg",
     "share.png",
     "fonts/archivo.woff2",
-    "fonts/jetbrains-mono.woff2",
     "fonts/OFL.txt",
     "robots.txt",
     "sitemap.xml",
@@ -106,7 +95,6 @@ class PagesArtifactTest(unittest.TestCase):
         self.html = (self.site / "index.html").read_text()
         self.css = (self.site / "styles.css").read_text()
         self.page = parse(self.html)
-        self.threads = self.page.find_all("article", cls="thread")
 
     def test_only_the_public_files_are_uploaded(self):
         workflow = (ROOT / ".github/workflows/pages.yml").read_text()
@@ -127,110 +115,30 @@ class PagesArtifactTest(unittest.TestCase):
                 )
                 self.assertEqual(dimensions, expected)
 
-    def test_every_conversation_is_complete_and_its_links_lead_somewhere(self):
-        self.assertEqual(len(self.page.find_all("h1")), 1)
-        self.assertEqual(len(self.threads), 10)
-        ids = [thread.attrs.get("id") for thread in self.threads]
-        self.assertEqual(len(set(ids)), len(ids), f"duplicate conversation id in {ids}")
-        self.assertEqual(ids[0], "chi-sono")
-        self.assertIn("contatto", ids)
-
-        for thread in self.threads:
-            name = thread.attrs.get("id")
-            with self.subTest(thread=name):
-                self.assertTrue(name, "a conversation has no id")
-                self.assertTrue((thread.attrs.get("data-group") or "").strip(), "data-group is empty")
-                self.assertTrue((thread.attrs.get("data-keys") or "").strip(), "data-keys is empty")
-                if "data-badge" in thread.attrs:
-                    self.assertIn(thread.attrs["data-badge"], BADGES)
-
-                asks = thread.find_all("h2", cls="ask")
-                self.assertEqual(len(asks), 1)
-                self.assertTrue(asks[0].text(), "the question is empty")
-
-                runs = thread.find_all("details", cls="run")
-                self.assertEqual(len(runs), 1)
-                self.assertEqual(len(runs[0].find_all("summary")), 1)
-                self.assertGreaterEqual(len(runs[0].find_all("li")), 1)
-
-                replies = [div for div in thread.find_all("div", cls="reply")]
-                self.assertEqual(len(replies), 1)
-                self.assertTrue(replies[0].text(), "the answer is empty")
-
-                nexts = thread.find_all("nav", cls="next")
-                self.assertEqual(len(nexts), 1)
-                self.assertGreaterEqual(len(nexts[0].find_all("a")), 2)
-
-        # Guard for copy edited by hand: every suggested follow-up opens a real conversation.
-        for nav in self.page.find_all("nav", cls="next"):
-            for link in nav.find_all("a"):
-                href = link.attrs.get("href", "")
-                if href.startswith("#"):
-                    with self.subTest(link=href, text=link.text()):
-                        self.assertIn(href[1:], ids, f"suggested link {href} («{link.text()}») points to no conversation")
-
-        contact = self.threads[ids.index("contatto")]
-        handoffs = [a for a in contact.find_all("a", attr="data-handoff") if a.attrs.get("href") == INSTAGRAM_PROFILE]
-        self.assertEqual(len(handoffs), 1, "the contatto conversation must hand off to the Instagram profile")
-
-    def test_public_homepage_keeps_owner_copy_brand_and_real_portrait(self):
-        text = self.page.text()
-        for phrase in (
-            "Domenico Massafra", PROMISE, LEDE, PAYOFF, "se disponibile",
-            "Il sito registra visite con Umami", "rispetta Do Not Track",
-        ):
-            with self.subTest(phrase=phrase):
-                self.assertIn(phrase, text)
-
-        hrefs = {a.attrs.get("href") for a in self.page.find_all("a")}
-        for url in (INSTAGRAM_PROFILE, "https://strumentini.it/", "https://dichiarazionipubbliche.it/", "https://github.com/domenicomassafra"):
+    def test_homepage_keeps_the_promise_the_right_profile_and_the_contact(self):
+        self.assertEqual([h.text() for h in self.page.find_all("h1")], [PROMISE])
+        hrefs = [a.attrs.get("href") for a in self.page.find_all("a")]
+        for url in (INSTAGRAM_PROFILE, INSTAGRAM_MESSAGE, "/privacy/", "https://strumentini.it/", "https://dichiarazionipubbliche.it/"):
             with self.subTest(link=url):
                 self.assertIn(url, hrefs)
+        # The old handle no longer exists: one leftover link sends visitors to a dead page.
+        self.assertNotIn("domenico.massafraa", self.html)
+        ids = {e.attrs["id"] for e in self.page.find_all(attr="id")}
+        for href in hrefs:
+            if href.startswith("#"):
+                self.assertIn(href[1:], ids)
+        for img in self.page.find_all("img"):
+            with self.subTest(image=img.attrs.get("src")):
+                self.assertTrue(img.attrs.get("alt"))
+                self.assertTrue((self.site / img.attrs["src"].lstrip("/")).read_bytes().startswith(b"\xff\xd8"))
+        og = [m.attrs.get("content") for m in self.page.find_all("meta") if m.attrs.get("property") == "og:image"]
+        self.assertEqual(og, ["https://domenicomassafra.it/share.png"])
 
-        portraits = [img for img in self.page.find_all("img") if img.attrs.get("src") == "/ritratto-instagram.jpg"]
-        self.assertTrue(portraits)
-        self.assertIn(PORTRAIT_ALT, [img.attrs.get("alt") for img in portraits])
-        theme = [m for m in self.page.find_all("meta") if m.attrs.get("name") == "theme-color"]
-        self.assertEqual([m.attrs.get("content") for m in theme], ["#0b0b0d"])
-        self.assertIn("prefers-reduced-motion", self.css)
-        self.assertIn("color-scheme:dark", self.css)
-
-        for forbidden in ("mailto:", "instagram.com/direct/", "ig.me/", "PROTOTIPO NON PUBBLICO"):
-            with self.subTest(forbidden=forbidden):
-                self.assertNotIn(forbidden, self.html)
-        self.assertEqual(self.page.find_all("form"), [])
-
-        photo = (self.site / "ritratto-instagram.jpg").read_bytes()
-        self.assertGreater(len(photo), 1000)
-        self.assertTrue(photo.startswith(b"\xff\xd8"))
-        sources = {img.attrs.get("src") for img in self.page.find_all("img")}
-        for mark in ("strumentini-mark.svg", "dichiarazioni-mark.svg"):
-            self.assertIn(f"/{mark}", sources)
-            self.assertIn("<svg", (self.site / mark).read_text())
-
-        # Social previews use the local share image.
-        og = [m for m in self.page.find_all("meta") if m.attrs.get("property") == "og:image"]
-        self.assertEqual([m.attrs.get("content") for m in og], ["https://domenicomassafra.it/share.png"])
-        self.assertTrue((self.site / "share.png").read_bytes().startswith(b"\x89PNG\r\n\x1a\n"))
-
-    def test_page_reads_without_the_script(self):
-        # The inline script adds class «app»; in the source the page must start as a plain list.
-        html_tag = self.page.find_all("html")[0]
-        self.assertNotIn("class", html_tag.attrs)
-        self.assertIn("html:not(.app)", self.css)
-
-        composer = self.page.find_all("div", cls="composer")
-        self.assertEqual(len(composer), 1)
-        self.assertIn("only-app", composer[0].classes)
-        for attr in ("data-menu", "data-new"):
-            buttons = self.page.find_all("button", attr=attr)
-            with self.subTest(button=attr):
-                self.assertEqual(len(buttons), 1)
-                self.assertIn("only-app", buttons[0].classes)
-
-        scripts = [s for s in self.page.find_all("script") if s.attrs.get("src") == "/app.js"]
-        self.assertEqual(len(scripts), 1)
-        self.assertIn("defer", scripts[0].attrs)
+    def test_privacy_page_tells_visitors_what_is_recorded(self):
+        privacy = parse((self.site / "privacy/index.html").read_text()).text()
+        for disclosure in ("Umami", "Non usa cookie", "Do Not Track", "GitHub", "Cloudflare", "Garante", "Postiz"):
+            with self.subTest(disclosure=disclosure):
+                self.assertIn(disclosure, privacy)
 
     def test_page_uses_only_the_self_hosted_umami_script_remotely(self):
         for source in (self.html, self.css):
@@ -262,71 +170,23 @@ class PagesArtifactTest(unittest.TestCase):
                 value = element.attrs.get(attr) or ""
                 if value.startswith("/") and not value.startswith("//"):
                     references.append(value.split("#")[0].split("?")[0])
-        self.assertIn("/app.js", references)
+        self.assertIn("/styles.css", references)
         for reference in references:
             with self.subTest(reference=reference):
-                target = self.site / (reference.lstrip("/") or "index.html")
+                target = self.site / reference.lstrip("/")
+                target = target / "index.html" if reference.endswith("/") else target
                 self.assertTrue(target.is_file(), f"{reference} is not in site/")
 
-        # Every icon points at a symbol defined in the local sprite file.
-        symbols = set(re.findall(r'<symbol id="([^"]+)"', (self.site / "icons.svg").read_text()))
-        icons = {u.attrs["href"] for u in self.page.find_all("use") if "href" in u.attrs}
-        self.assertTrue(icons)
-        for icon in icons:
-            with self.subTest(icon=icon):
-                file, _, name = icon.partition("#")
-                self.assertEqual(file, "/icons.svg")
-                self.assertIn(name, symbols, f"<use href=\"{icon}\"> has no <symbol>")
-
-        for font in ("archivo.woff2", "jetbrains-mono.woff2"):
+        for font in ("archivo.woff2",):
             self.assertTrue((self.site / "fonts" / font).read_bytes().startswith(b"wOF2"))
         self.assertIn("SIL OPEN FONT LICENSE", (self.site / "fonts/OFL.txt").read_text().upper())
 
-    def test_contact_stays_reachable_on_every_width(self):
-        footer = self.page.find_all("footer", cls="footer")
-        self.assertEqual(len(footer), 1)
-        contacts = footer[0].find_all("a", cls="footer-contact")
-        self.assertEqual([a.attrs.get("href") for a in contacts], [INSTAGRAM_PROFILE])
-
-        # No CSS rule may hide the contact links.
-        self.assertIn("@media(max-width:350px)", self.css)
-        for selectors, body in re.findall(r"([^{}]+)\{([^{}]*)\}", self.css):
-            if not re.search(r"display:none|visibility:hidden", body):
-                continue
-            for selector in selectors.split(","):
-                selector = re.sub(r":not\([^)]*\)", "", selector)
-                with self.subTest(hidden=selector.strip()):
-                    self.assertNotIn("footer-contact", selector)
-                    self.assertNotIn("data-handoff", selector)
-
-    def test_brand_tokens_equal_the_owner_canon(self):
+    def test_brand_colours_match_the_canon_and_stay_readable(self):
         tokens = root_tokens(self.css)
-        for name, value in CANON_TOKENS.items():
-            with self.subTest(token=name):
-                self.assertEqual(tokens.get(name), value)
-
-    def test_brand_tokens_keep_wcag_aa_contrast(self):
-        tokens = root_tokens(self.css)
-        # Body text 4.5:1 on every ground the chat uses: page, sidebar/composer, question bubble.
-        for foreground, background in (
-            ("--paper", "--carbon"),
-            ("--paper", "--panel"),
-            ("--paper", "--raise"),
-            ("--white", "--raise"),
-            ("--ash", "--carbon"),
-            ("--ash", "--panel"),
-            ("--ash", "--raise"),
-            ("--signal-bright", "--carbon"),
-            ("--carbon", "--signal-bright"),  # send button icon
-            ("--carbon", "--paper"),  # Paper buttons and the «Sì» badge
-        ):
+        self.assertEqual(tokens, CANON_TOKENS)
+        for foreground, background in (("--bianco", "--rosso"), ("--nero", "--bianco")):
             with self.subTest(foreground=foreground, background=background):
-                ratio = contrast_ratio(tokens[foreground], tokens[background])
-                self.assertGreaterEqual(round(ratio, 2), 4.5)
-
-        # The page ground must stay a real dark theme, with white text on it.
-        self.assertLess(relative_luminance(tokens["--carbon"]), 0.02)
-        self.assertGreater(relative_luminance(tokens["--white"]), 0.7)
+                self.assertGreaterEqual(contrast_ratio(tokens[foreground], tokens[background]), 4.5)
 
     def test_public_routes_and_private_repository_paths(self):
         handler = functools.partial(QuietHandler, directory=str(self.site))
@@ -338,15 +198,11 @@ class PagesArtifactTest(unittest.TestCase):
                 for path in (
                     "/",
                     "/styles.css",
-                    "/app.js",
-                    "/icons.svg",
                     "/favicon.svg",
-                    "/ritratto-instagram.jpg",
-                    "/strumentini-mark.svg",
-                    "/dichiarazioni-mark.svg",
                     "/share.png",
+                    "/privacy/",
+                    "/terms/",
                     "/fonts/archivo.woff2",
-                    "/fonts/jetbrains-mono.woff2",
                     "/robots.txt",
                     "/sitemap.xml",
                     "/dstack-drive/",
@@ -375,7 +231,7 @@ class PagesArtifactTest(unittest.TestCase):
                 ):
                     self.assertIn(disclosure, privacy)
                 self.assertNotIn("100 anni", privacy)
-                for path in ("/board.js", "/README.md", "/docs/domain-cutover.md", "/scripts/domain-status.sh"):
+                for path in ("/app.js", "/README.md", "/docs/domain-cutover.md", "/scripts/domain-status.sh"):
                     with self.subTest(path=path), self.assertRaises(HTTPError) as error:
                         urlopen(base + path)
                     self.assertEqual(error.exception.code, 404)

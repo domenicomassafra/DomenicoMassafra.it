@@ -2,242 +2,111 @@
 <html lang="it">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0b0b0d">
-  <meta name="color-scheme" content="dark">
-  <meta name="description" content="Sono Domenico Massafra. Non sono un programmatore e ogni giorno faccio lavorare gli agenti AI su problemi veri. Ti mostro cosa funziona, cosa no e da dove iniziare.">
-  <meta name="google-site-verification" content="xziBoePZDm09989Tcxlrr-XmC02852bsFXOBCVq96D4">
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="it_IT">
-  <meta property="og:site_name" content="Domenico Massafra">
-  <meta property="og:title" content="Domenico Massafra — Agenti AI su problemi veri">
-  <meta property="og:description" content="Faccio lavorare gli agenti AI su problemi veri. Ti mostro cosa funziona, anche se non programmi.">
-  <meta property="og:url" content="https://domenicomassafra.it/">
-  <meta property="og:image" content="https://domenicomassafra.it/share.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta name="twitter:card" content="summary_large_image">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Domenico Massafra: l'AI raccontata a modo mio</title>
+  <meta name="description" content="Ti racconto l'AI a modo mio e la provo davanti a te. Notizie, prove dal vivo e cose da rifare, anche se non programmi.">
+  <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="https://domenicomassafra.it/">
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css">
-  <script>document.documentElement.className = 'app';</script>
-  <script src="/app.js" defer onerror="document.documentElement.classList.remove('app')"></script>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:url" content="https://domenicomassafra.it/">
+  <meta property="og:title" content="Domenico Massafra">
+  <meta property="og:description" content="Ti racconto l'AI a modo mio e la provo davanti a te.">
+  <meta property="og:image" content="https://domenicomassafra.it/share.png">
+  <meta name="twitter:card" content="summary_large_image">
   <script defer src="https://analytics.domenicomassafra.it/script.js"
           data-website-id="c7ea271d-720e-435f-8a4d-bee6981f20a2"
           data-domains="domenicomassafra.it"
           data-do-not-track="true"></script>
-  <title>Domenico Massafra — Agenti AI su problemi veri</title>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "Person",
       "name": "Domenico Massafra",
       "url": "https://domenicomassafra.it/",
-      "image": "https://domenicomassafra.it/ritratto-instagram.jpg",
-      "description": "Non programmatore che lavora ogni giorno con gli agenti AI e mostra a chi lavora cosa si può costruire davvero.",
+      "image": "https://domenicomassafra.it/img/apertura.jpg",
+      "description": "Racconta l'intelligenza artificiale a modo suo e la prova in video. Ha studiato economia e marketing, non programmazione.",
       "sameAs": [
-        "https://github.com/domenicomassafra",
-        "https://www.instagram.com/domenico.massafraa/"
+        "https://www.instagram.com/domenicomassafra.ai/",
+        "https://github.com/domenicomassafra"
       ]
     }
   </script>
 </head>
 <body>
-  <a class="skip-link" href="#contenuto">Vai al contenuto</a>
+  <a class="salta" href="#contenuto">Vai al contenuto</a>
+  <header class="testata">
+    <p class="nome">Domenico Massafra</p>
+    <a href="https://www.instagram.com/domenicomassafra.ai/">Instagram</a>
+  </header>
 
-  <div class="shell">
-    <aside class="sidebar" id="barra" aria-label="Conversazioni">
-      <div class="side-top">
-        <label class="search"><svg aria-hidden="true"><use href="/icons.svg#i-cerca"/></svg><span class="sr-only">Cerca tra le conversazioni</span><input type="search" placeholder="Cerca" data-search autocomplete="off"><kbd aria-hidden="true">⌘K</kbd></label>
+  <main id="contenuto">
+    <!-- 1. APERTURA. Bianco = parole dell'AI, rosso = parole di Domenico. -->
+    <section class="striscia apertura">
+      <figure class="vignetta">
+        <img src="/img/apertura.jpg" width="786" height="950" alt="Domenico in primo piano alla scrivania, accanto a un monitor acceso e alle luci rosse" fetchpriority="high">
+        <figcaption class="nuvola a-sinistra"><span class="solo-voce">L'AI dice: </span>Certo! Ecco 10 consigli per la tua produttività.</figcaption>
+      </figure>
+      <div class="rosso">
+        <h1>Ti racconto l'AI a modo mio e la provo davanti a te.</h1>
+        <p>Non sai programmare? Nemmeno io.</p>
+        <p class="gesti">
+          <a class="tasto" href="https://www.instagram.com/domenicomassafra.ai/reels/">Guarda i video</a>
+          <a class="filo" href="#scrivimi">Raccontami un lavoro che rifai sempre</a>
+        </p>
       </div>
-      <nav class="threads" aria-label="Elenco delle conversazioni" data-threads></nav>
-      <a class="side-me" href="https://www.instagram.com/domenico.massafraa/" rel="me">
-        <img src="/ritratto-instagram.jpg" alt="" width="150" height="150">
-        <span><strong>Domenico Massafra</strong><small>Scrivimi su Instagram</small></span>
-        <svg aria-hidden="true"><use href="/icons.svg#i-fuori"/></svg>
+    </section>
+
+    <!-- 2. VIDEO. Per cambiarne uno: indirizzo, foto e titolo. -->
+    <section class="striscia video" aria-label="Video">
+      <a class="scheda" href="https://www.instagram.com/reel/Dewqt6zouAW/">
+        <img src="/img/reel-snake.jpg" width="786" height="905" alt="Domenico in primo piano con il gioco Snake sopra la testa" loading="lazy">
+        <span class="didascalia">Mentre ChatGPT ti fa la foto, tu giochi a Snake.</span>
       </a>
-    </aside>
-    <div class="backdrop" data-close hidden></div>
+      <a class="scheda sotto" href="https://www.instagram.com/reel/DewVGAfo-Yb/">
+        <img src="/img/reel-chi-sono.jpg" width="786" height="905" alt="Domenico in casa parla alla camera e gesticola" loading="lazy">
+        <span class="didascalia">Chi sono, in 50 secondi.</span>
+      </a>
+      <a class="scheda larga" href="https://www.instagram.com/reel/Dey2FzHIDKt/">
+        <img src="/img/reel-ai-ai-ai.jpg" width="786" height="1037" alt="Domenico sdraiato su una coperta arancione con gli occhiali sulla testa" loading="lazy">
+        <span class="didascalia">Elon, Sam e Dario dopo una caduta.</span>
+      </a>
+      <a class="altri" href="https://www.instagram.com/domenicomassafra.ai/reels/">Tutti i video su Instagram</a>
+    </section>
 
-    <div class="main">
-      <header class="topbar">
-        <button class="icon-button only-app only-narrow" type="button" data-menu aria-controls="barra" aria-expanded="false" aria-label="Apri le conversazioni"><svg aria-hidden="true"><use href="/icons.svg#i-menu"/></svg></button>
-        <h1 class="brand"><a href="/">Domenico Massafra<span aria-hidden="true">//</span></a></h1>
-        <p class="crumb only-app" data-crumb aria-live="polite"></p>
-        <button class="icon-button only-app" type="button" data-new aria-label="Nuova chat: scrivi il tuo problema"><svg aria-hidden="true"><use href="/icons.svg#i-nuova"/></svg></button>
-      </header>
-
-      <main id="contenuto">
-        <article class="thread" id="chi-sono" data-group="Domenico" data-keys="chi sei, chi e, chi è, presentati, domenico, massafra, parlami di te">
-          <h2 class="ask">Chi è Domenico Massafra?</h2>
-          <details class="run"><summary>Ha lavorato per 4 s</summary><ol><li>Leggo il profilo</li><li>Controllo i progetti pubblici</li><li>Tolgo le parole da venditore</li></ol></details>
-          <div class="reply">
-            <p class="who"><img src="/ritratto-instagram.jpg" alt="" width="150" height="150"><span><strong>Domenico Massafra</strong><small>umano, non programmatore</small></span></p>
-            <p class="big">Faccio lavorare gli agenti AI su <em>problemi veri.</em></p>
-            <p class="lede">Ti mostro cosa funziona, anche se non programmi.</p>
-            <p>Ho studiato economia e marketing, non informatica. Do compiti veri agli agenti e ti racconto anche dove si rompono.</p>
-          </div>
-          <nav class="next" aria-label="Domande suggerite"><a href="#programmare">Devo saper programmare?</a><a href="#costruito">Cosa hai costruito?</a><a href="#metodo">Come lavori?</a><a href="#contatto" data-compose>Ho un problema da raccontarti</a></nav>
-        </article>
-
-        <article class="thread" id="metodo" data-group="Domenico" data-keys="come lavori, metodo, cosa fai, di cosa ti occupi, come funziona, video, reel, contenuti">
-          <h2 class="ask">Come lavori, di preciso?</h2>
-          <details class="run"><summary>Ha lavorato per 6 s</summary><ol><li>Ripasso l'ultimo compito dato agli agenti</li><li>Conto gli errori</li><li>Riassumo in quattro passaggi</li></ol></details>
-          <div class="reply">
-            <p class="lede">Sempre gli stessi quattro passaggi.</p>
-            <ol class="steps">
-              <li><span class="label">// richiesta</span>Spiego il compito a parole, come farei con un collega.</li>
-              <li><span class="label">// agenti</span>Lo fanno loro, un passaggio dopo l'altro. Un agente è un'AI che fa i passaggi da sola, invece di rispondere e basta.</li>
-              <li><span class="label">// controllo</span>Guardo cosa hanno fatto davvero. E dove hanno sbagliato.</li>
-              <li><span class="label">// verdetto</span>Ti dico se vale il tuo tempo: provalo, aspetta o lascia perdere.</li>
-            </ol>
-            <p>Ogni cosa che racconto risponde a tre domande: cosa conta, come funziona, cosa farne. Se serve un termine tecnico, lo traduco.</p>
-          </div>
-          <nav class="next" aria-label="Domande suggerite"><a href="#prompt">Basta un prompt?</a><a href="#costruito">Fammi vedere cosa hai costruito</a><a href="#contatto" data-compose>Ho un compito da farti provare</a></nav>
-        </article>
-
-        <article class="thread" id="indietro" data-group="Domenico" data-keys="indietro, in ritardo, troppo tardi, paura, restare fuori, perdere il lavoro, sostituira, sostituirà, ruba il lavoro">
-          <h2 class="ask">Sono rimasto indietro con l'AI?</h2>
-          <details class="run"><summary>Ha lavorato per 2 s</summary><ol><li>Cerco chi ci guadagna con la tua ansia</li><li>Trovato</li></ol></details>
-          <div class="reply">
-            <p class="verdict v-no"><span class="label">// verdetto</span>No.</p>
-            <p class="lede">Non sei indietro. Ti hanno fatto credere di esserlo.</p>
-            <p>La paura di restare fuori è quello che ti vendono. Non devi capire tutto: devi capirne abbastanza per spiegare cosa vuoi, provarlo, vedere dove si rompe e decidere se vale il tuo tempo.</p>
-            <p class="limit"><span class="label">// da dove partire</span>Da un solo compito che ripeti ogni settimana. Uno.</p>
-          </div>
-          <nav class="next" aria-label="Domande suggerite"><a href="#gratis">Posso iniziare gratis?</a><a href="#programmare">Devo saper programmare?</a><a href="#contatto" data-compose>Ti racconto il mio compito</a></nav>
-        </article>
-
-        <article class="thread" id="prompt" data-group="Vale il tuo tempo?" data-badge="Dipende" data-keys="prompt, fa tutto da sola, da sola, automatico, magia, prompt segreto, basta un prompt">
-          <h2 class="ask">Basta un prompt e l'AI fa tutto da sola?</h2>
-          <details class="run"><summary>Ha lavorato per 5 s</summary><ol><li>Scrivo un prompt solo</li><li>Guardo cosa esce</li><li>Rifaccio, spiegandomi meglio</li></ol></details>
-          <div class="reply">
-            <p class="verdict v-maybe"><span class="label">// verdetto</span>Dipende.</p>
-            <p>Dal compito, dagli strumenti e da come controlli il risultato. Un agente può portarti molto avanti, ma il prompt segreto non esiste: spiegagli bene cosa vuoi.</p>
-            <p class="limit"><span class="label">// limite</span>Verificare resta un lavoro tuo.</p>
-          </div>
-          <nav class="next" aria-label="Domande suggerite"><a href="#programmare">Devo saper programmare?</a><a href="#dati">E i dati dei clienti?</a><a href="#contatto" data-compose>Provalo sul mio caso</a></nav>
-        </article>
-
-        <article class="thread" id="programmare" data-group="Vale il tuo tempo?" data-badge="No" data-keys="programmare, codice, sviluppatore, tecnico, informatica, non sono tecnico, coding, programmatore">
-          <h2 class="ask">Per usare gli agenti AI devo saper programmare?</h2>
-          <details class="run"><summary>Ha lavorato per 3 s</summary><ol><li>Controllo il mio titolo di studio</li><li>Economia e marketing, confermato</li></ol></details>
-          <div class="reply">
-            <p class="verdict v-no"><span class="label">// verdetto</span>No.</p>
-            <p class="lede">Non devi saper programmare. Devi capirne abbastanza.</p>
-            <p>Devi saper spiegare bene cosa vuoi, come faresti con un collaboratore. Io non sono uno sviluppatore e ci lavoro ogni giorno.</p>
-            <p class="limit"><span class="label">// limite</span>Sicurezza, dati sensibili e software critico chiedono competenze tecniche vere.</p>
-          </div>
-          <nav class="next" aria-label="Domande suggerite"><a href="#gratis">Posso iniziare gratis?</a><a href="#costruito">Cosa hai costruito tu?</a><a href="#contatto" data-compose>Ho un compito in mente</a></nav>
-        </article>
-
-        <article class="thread" id="gratis" data-group="Vale il tuo tempo?" data-badge="Sì" data-keys="gratis, gratuito, chatgpt, quanto costa, costo, prezzo, abbonamento, pagare, iniziare, da dove inizio, partire da zero">
-          <h2 class="ask">Posso iniziare con ChatGPT gratis?</h2>
-          <details class="run"><summary>Ha lavorato per 3 s</summary><ol><li>Apro la versione gratuita</li><li>Le spiego chi sono e cosa faccio</li><li>Rifaccio la stessa domanda</li></ol></details>
-          <div class="reply">
-            <p class="verdict v-yes"><span class="label">// verdetto</span>Sì.</p>
-            <p>Per capire se l'AI ti serve basta la versione gratuita. La differenza la fa il contesto che le dai: chi sei, cosa fai, cosa vuoi ottenere.</p>
-            <p class="limit"><span class="label">// limite</span>Per i compiti lunghi e ripetitivi poi serve qualcosa in più.</p>
-          </div>
-          <nav class="next" aria-label="Domande suggerite"><a href="#prompt">Basta un prompt?</a><a href="#marketing">E per il marketing?</a><a href="#contatto" data-compose>Ti dico cosa vorrei farle fare</a></nav>
-        </article>
-
-        <article class="thread" id="dati" data-group="Vale il tuo tempo?" data-badge="No" data-keys="dati, clienti, privacy, sicuro, sicurezza, riservato, gdpr, password">
-          <h2 class="ask">Posso dare all'AI i dati dei miei clienti senza pensarci?</h2>
-          <details class="run"><summary>Ha lavorato per 2 s</summary><ol><li>Leggo dove finiscono i dati</li><li>Mi fermo</li></ol></details>
-          <div class="reply">
-            <p class="verdict v-no"><span class="label">// verdetto</span>No.</p>
-            <p>Prima guarda dove finiscono quei dati e chi può leggerli. Per fare una prova bastano esempi finti o anonimi.</p>
-            <p class="limit"><span class="label">// limite</span>Se hai un dubbio, chiedi a chi si occupa di privacy.</p>
-          </div>
-          <nav class="next" aria-label="Domande suggerite"><a href="#programmare">Devo saper programmare?</a><a href="#metodo">Come lavori?</a><a href="#contatto" data-compose>Ti racconto il mio caso</a></nav>
-        </article>
-
-        <article class="thread" id="marketing" data-group="Vale il tuo tempo?" data-badge="Dipende" data-keys="marketing, contenuti, social, brief, campagna, post, copy, pubblicita, pubblicità, azienda, business">
-          <h2 class="ask">E per il marketing, serve?</h2>
-          <details class="run"><summary>Ha lavorato per 5 s</summary><ol><li>Riordino gli appunti di una settimana</li><li>Preparo la prima bozza di un brief</li><li>La rileggo io</li></ol></details>
-          <div class="reply">
-            <p class="verdict v-maybe"><span class="label">// verdetto</span>Dipende.</p>
-            <p>Serve dove c'è lavoro ripetitivo: riordinare note, preparare una prima bozza, riassumere quello che hai già. L'idea e il gusto restano tuoi. Vengo dal marketing, quindi parto dal problema: non dirmi che strumento vuoi, dimmi cosa devi fare.</p>
-            <p class="limit"><span class="label">// limite</span>Un testo scritto dall'AI e pubblicato senza rileggerlo si riconosce.</p>
-          </div>
-          <nav class="next" aria-label="Domande suggerite"><a href="#prompt">Basta un prompt?</a><a href="#costruito">Cosa hai costruito?</a><a href="#contatto" data-compose>Ho un lavoro di marketing da provare</a></nav>
-        </article>
-
-        <article class="thread" id="costruito" data-group="L'ho fatto fare agli agenti" data-keys="costruito, progetti, esempi, prove, lavori, portfolio, strumentini, dichiarazioni, github, fatto, dimostra">
-          <h2 class="ask">Cosa hai costruito con gli agenti?</h2>
-          <details class="run"><summary>Ha lavorato per 7 s</summary><ol><li>Apro strumentini.it</li><li>Apro dichiarazionipubbliche.it</li><li>Controllo che rispondano</li></ol></details>
-          <div class="reply">
-            <p class="lede">Cose vere, che puoi aprire adesso.</p>
-            <p>Due progetti personali che costruisco facendo lavorare gli agenti AI. Sono esperimenti in corso, non lavori per clienti.</p>
-            <a class="project" href="https://strumentini.it/">
-              <img src="/strumentini-mark.svg" width="56" height="56" alt="" loading="lazy">
-              <span><strong>Strumentini.it</strong>Strumenti web per lavori piccoli: unire due PDF, pulire un CSV, calcolare un margine. Gratis e senza account; i file restano nel browser.</span>
-              <svg aria-hidden="true"><use href="/icons.svg#i-fuori"/></svg>
-            </a>
-            <a class="project" href="https://dichiarazionipubbliche.it/">
-              <img src="/dichiarazioni-mark.svg" width="56" height="56" alt="" loading="lazy">
-              <span><strong>DichiarazioniPubbliche.it</strong>Un archivio per ritrovare dichiarazioni pubbliche con la fonte, il contesto e le correzioni accanto.</span>
-              <svg aria-hidden="true"><use href="/icons.svg#i-fuori"/></svg>
-            </a>
-            <p>Vuoi guardare sotto il cofano? <a class="inline" href="https://github.com/domenicomassafra" rel="me">Il codice è su GitHub</a>.</p>
-          </div>
-          <nav class="next" aria-label="Domande suggerite"><a href="#metodo">Come li fai?</a><a href="#programmare">Senza programmare?</a><a href="#contatto" data-compose>Vorrei una cosa simile</a></nav>
-        </article>
-
-        <article class="thread" id="contatto" data-group="Tocca a te" data-keys="contatto, contattarti, scriverti, email, mail, telefono, collaborare, lavorare insieme, consulenza, preventivo, instagram, parlare">
-          <h2 class="ask" data-ask>Come ti contatto?</h2>
-          <details class="run"><summary>Ha lavorato per 1 s</summary><ol><li>Passo la parola a Domenico, quello umano</li></ol></details>
-          <div class="reply">
-            <p class="lede" data-handoff-title>Hai un compito che ripeti sempre? Partiamo da lì.</p>
-            <p data-handoff-text>Un lavoro ripetitivo, un processo da semplificare, un'idea da mettere alla prova. Raccontami cosa vuoi ottenere: vediamo se l'AI serve davvero, e come.</p>
-            <a class="button" href="https://www.instagram.com/domenico.massafraa/" rel="me" data-handoff>Scrivimi su Instagram <svg aria-hidden="true"><use href="/icons.svg#i-fuori"/></svg></a>
-            <p class="fine">Si apre il mio profilo. Per scrivermi può servire accedere a Instagram e usare il pulsante «Messaggio», se disponibile.</p>
-          </div>
-          <nav class="next" aria-label="Domande suggerite"><a href="#chi-sono">Prima dimmi chi sei</a><a href="#costruito">Cosa hai costruito?</a></nav>
-        </article>
-      </main>
-
-      <div class="composer only-app">
-        <div class="composer-box">
-          <label class="sr-only" for="messaggio">Scrivi una domanda o racconta il tuo problema</label>
-          <textarea id="messaggio" rows="1" placeholder="Raccontami il tuo problema…" data-input></textarea>
-          <div class="composer-row">
-            <button class="icon-button" type="button" popovertarget="tracce" aria-label="Parti da una traccia"><svg aria-hidden="true"><use href="/icons.svg#i-allega"/></svg></button>
-            <span class="model">Domenico <small>umano, non programmatore</small></span>
-            <button class="send" type="button" data-send aria-label="Invia"><svg aria-hidden="true"><use href="/icons.svg#i-invia"/></svg></button>
-          </div>
-        </div>
-        <div class="sheet" id="tracce" popover>
-          <p>Parti da una traccia</p>
-          <button type="button" data-template="Ogni settimana devo … e mi porta via … ore. Vorrei che …">Un compito che ripeto sempre</button>
-          <button type="button" data-template="Ho un'idea: … Vorrei capire se con l'AI si può fare e da dove partire.">Un'idea da mettere alla prova</button>
-          <button type="button" data-template="Nel mio lavoro questo processo è lento: … Oggi lo facciamo così: …">Un processo da semplificare</button>
-        </div>
+    <!-- 3. CHI SONO -->
+    <section class="striscia chi">
+      <div class="testo">
+        <h2>Ho studiato economia e marketing. Non so ancora farmi la barba.</h2>
+        <p>Però ogni giorno do all'AI lavori veri e guardo che combina. Quando funziona ti faccio vedere come rifarlo. Quando fa un casino te lo faccio vedere lo stesso, che di solito è più divertente.</p>
+        <p>Con l'AI ho costruito <a href="https://strumentini.it/">Strumentini</a>, attrezzi gratis per i lavoretti con PDF e tabelle, e <a href="https://dichiarazionipubbliche.it/">Dichiarazioni Pubbliche</a>, un archivio di cose dette davvero, con la fonte accanto.</p>
       </div>
+      <figure class="vignetta">
+        <img src="/img/barba.jpg" width="772" height="900" alt="Domenico guarda in camera con la faccia sconsolata" loading="lazy">
+      </figure>
+    </section>
 
-      <footer class="footer">
-        <p>© 2026 Domenico Massafra. Prove, spiegazioni, qualche errore utile.</p>
-        <p class="fine">Il sito registra visite con Umami, ospitato da me. Il tracker non usa cookie e rispetta Do Not Track.</p>
-        <nav aria-label="Collegamenti finali">
-          <a class="footer-contact" href="https://www.instagram.com/domenico.massafraa/" rel="me">Instagram</a>
-          <a href="https://github.com/domenicomassafra" rel="me">GitHub</a>
-        </nav>
-      </footer>
-    </div>
+    <!-- 4. INVITO -->
+    <section class="striscia invito" id="scrivimi">
+      <figure class="vignetta">
+        <img src="/img/disperato.jpg" width="786" height="900" alt="Domenico con la mano sulla fronte e gli occhiali sulla testa" loading="lazy">
+        <figcaption class="nuvola a-destra"><span class="solo-voce">L'AI dice: </span>Vuoi che risponda io ai messaggi?</figcaption>
+      </figure>
+      <div class="rosso">
+        <h2>No. Rispondo io.</h2>
+        <p>C'è un lavoro che rifai sempre uguale e ti pesa? Scrivimelo in una riga. Ti dico se l'AI può farlo o se è meglio lasciar perdere. Gratis.</p>
+        <p class="gesti"><a class="tasto" href="https://ig.me/m/domenicomassafra.ai">Scrivimi su Instagram</a></p>
+        <p class="nota">Non mandarmi nomi o dati di altre persone: mi basta capire il lavoro.</p>
+      </div>
+    </section>
+  </main>
 
-    <aside class="context" aria-label="Chi risponde">
-      <img src="/ritratto-instagram.jpg" alt="Ritratto pubblicato sul profilo Instagram di Domenico Massafra" width="150" height="150">
-      <p class="context-name">Domenico Massafra</p>
-      <dl>
-        <div><dt>Studi</dt><dd>Economia e marketing</dd></div>
-        <div><dt>Programmatore</dt><dd>No</dd></div>
-        <div><dt>Lavora con</dt><dd>Agenti AI, ogni giorno</dd></div>
-      </dl>
-      <p class="context-quote">Non devi saper programmare. <em>Devi capirne abbastanza.</em></p>
-      <a class="button" href="https://www.instagram.com/domenico.massafraa/" rel="me">Guarda i video <svg aria-hidden="true"><use href="/icons.svg#i-fuori"/></svg></a>
-    </aside>
-  </div>
+  <footer class="piede">
+    <p>© 2026 Domenico Massafra</p>
+    <p><a href="https://github.com/domenicomassafra">GitHub</a> <a href="/privacy/">Privacy</a> <a href="/terms/">Termini</a></p>
+  </footer>
 </body>
 </html>
