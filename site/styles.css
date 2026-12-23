@@ -1,4 +1,4 @@
-/* Fotoromanzo: foto vere, margini bianchi, rosso = parla Domenico, nuvola bianca = parla l'AI.
+/* Riquadri: foto vere, margini bianchi, rosso per le parole di Domenico.
    Regole complete in DESIGN.md. */
 @font-face{font-family:Archivo;src:url("/fonts/archivo.woff2") format("woff2");font-weight:400 900;font-stretch:88% 125%;font-display:swap}
 :root{--rosso:#e4002b;--nero:#0c0a0b;--bianco:#ffffff;--taglio:6px;color-scheme:light}
@@ -10,7 +10,6 @@ a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:.09em}
 :focus-visible{outline:3px solid var(--nero);outline-offset:3px;box-shadow:0 0 0 3px var(--bianco)}
 .salta{position:absolute;left:-999px;background:var(--bianco);padding:.8rem 1rem;z-index:2}
 .salta:focus{left:.5rem;top:.5rem}
-.solo-voce{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
 h1,h2,.nome,.didascalia,.altri{font-stretch:125%;font-weight:850;letter-spacing:-.025em;line-height:1.04;text-wrap:balance}
 .testata,.piede{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.35rem 1rem}
@@ -32,18 +31,9 @@ h2{font-size:clamp(1.7rem,7.4vw,2.3rem)}
 .filo{display:inline-flex;align-items:center;min-height:44px}
 .rosso .nota{font-size:.9375rem;font-weight:500}
 
-.nuvola{position:absolute;background:var(--bianco);border:3px solid var(--nero);border-radius:1.5rem;padding:.7rem 1.1rem .8rem;font-stretch:92%;font-weight:650;font-size:clamp(1.25rem,5.6vw,1.6rem);line-height:1.1;text-align:center;text-wrap:balance}
-.nuvola::before,.nuvola::after{content:"";position:absolute;top:100%;border:solid transparent}
-.nuvola::after{top:calc(100% - 1px)}
-.a-sinistra{left:1rem;right:18%;top:1rem}
-.a-sinistra::before{left:1.6rem;border-width:2.8rem 2.1rem 0 0;border-top-color:var(--nero)}
-.a-sinistra::after{left:calc(1.6rem + 3px);border-width:calc(2.8rem - 9px) calc(2.1rem - 7px) 0 0;border-top-color:var(--bianco)}
-.a-destra{right:1rem;left:22%;top:1rem}
-.a-destra::before{right:1.6rem;border-width:2.8rem 0 0 2.1rem;border-top-color:var(--nero)}
-.a-destra::after{right:calc(1.6rem + 3px);border-width:calc(2.8rem - 9px) 0 0 calc(2.1rem - 7px);border-top-color:var(--bianco)}
 
 .apertura .vignetta{height:min(50svh,30rem)}
-.apertura img{object-position:50% 85%}
+.apertura img{object-position:50% 70%}
 
 .video{grid-template-columns:1fr 1fr}
 .scheda.larga{grid-column:1/-1}
@@ -59,7 +49,7 @@ h2{font-size:clamp(1.7rem,7.4vw,2.3rem)}
 .chi .vignetta{aspect-ratio:1/1}
 .chi img{object-position:50% 40%}
 .invito .vignetta{height:26rem}
-.invito img{object-position:50% 100%}
+.invito img{object-position:50% 45%}
 
 @media(hover:hover){.tasto:hover{background:var(--nero);color:var(--bianco)}.scheda:hover .didascalia{text-decoration:underline;text-decoration-thickness:.09em}}
 @media(min-width:800px){
@@ -74,7 +64,6 @@ h2{font-size:clamp(1.7rem,7.4vw,2.3rem)}
   .apertura{grid-template-columns:5fr 7fr}
   .apertura .vignetta{height:min(78vh,44rem)}
   .apertura .rosso{gap:1.5rem}
-  .nuvola{font-size:clamp(1.3rem,2vw,1.75rem)}
   .video{grid-template-columns:repeat(3,1fr)}
   .scheda.larga{grid-column:auto}
   .larga .didascalia{min-height:7.5rem}
